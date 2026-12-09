@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N$ be prime and let $G$ be a connected simple undirected graph on $N$ vertices.",
+      "id": "prime-connected-graphs",
+      "lean_fragment": "  ∀ (n : ℕ) (G : SimpleGraph (Fin n)), n.Prime → G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\binom{N-1}{2}\\le |E(G)|\\le \\binom{N}{2}.\n$$",
+      "id": "inclusive-edge-interval",
+      "lean_fragment": "    Nat.choose (n - 1) 2 ≤ barrigaEdgeCount G →\n    barrigaEdgeCount G ≤ Nat.choose n 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The real symmetric matrix $C$ has arbitrary real diagonal entries $C_{jj}$ (propagation constants).",
+      "id": "real-symmetric-couplings",
+      "lean_fragment": "  ∃ (C : Matrix (Fin n) (Fin n) ℝ)\n    (outOrder inOrder : Equiv.Perm (Fin n)) (outPhase inPhase : Fin n → ℂ),\n    (∀ j k, C j k = C k j) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $j\\ne k$, $C_{jk}\\ne 0$ if and only if $\\{j,k\\}\\in E(G)$.",
+      "id": "exact-off-diagonal-support",
+      "lean_fragment": "    (∀ j k, j ≠ k → (C j k ≠ 0 ↔ G.Adj j k)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The interaction length is absorbed into $C$.",
+      "id": "one-matrix-exponential",
+      "lean_fragment": "noncomputable def barrigaCouplingEvolution {n : ℕ} (C : Matrix (Fin n) (Fin n) ℝ) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  NormedSpace.exp (Matrix.of fun j k => -Complex.I * (C j k : ℂ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both $\\sigma$ and $\\tau$ permute $\\{0,\\ldots,N-1\\}$, and $|a_j|=|b_k|=1$ for all indices.",
+      "id": "independent-port-matching",
+      "lean_fragment": "    (outOrder inOrder : Equiv.Perm (Fin n)) (outPhase inPhase : Fin n → ℂ),\n    (∀ j k, C j k = C k j) ∧\n    (∀ j k, j ≠ k → (C j k ≠ 0 ↔ G.Adj j k)) ∧\n    (∀ j, ‖outPhase j‖ = 1) ∧\n    (∀ k, ‖inPhase k‖ = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "=\\frac{1}{\\sqrt{N}}\\exp\\!\\left(-\\frac{2\\pi i\\,jk}{N}\\right)\n\\qquad (0\\le j,k<N).",
+      "id": "normalized-fourier-kernel",
+      "lean_fragment": "noncomputable def barrigaFourierEntry {n : ℕ} (j k : Fin n) : ℂ :=\n  Complex.exp (-(2 : ℂ) * (Real.pi : ℂ) * Complex.I *\n    (j.val : ℂ) * (k.val : ℂ) / (n : ℂ)) / (Real.sqrt (n : ℝ) : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na_j\\bigl(e^{-iC}\\bigr)_{\\sigma(j),\\tau(k)}b_k\n=\\frac{1}{\\sqrt{N}}\\exp\\!\\left(-\\frac{2\\pi i\\,jk}{N}\\right)\n\\qquad (0\\le j,k<N).\n$$",
+      "id": "exact-dft-sufficiency",
+      "lean_fragment": "    (∀ j k, outPhase j * barrigaCouplingEvolution C (outOrder j) (inOrder k) *\n      inPhase k = barrigaFourierEntry j k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a94fddaef56c0ce929151ccd9f620225c2bb4afa",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target expresses the universal graph criterion using exact off-diagonal support, a real symmetric matrix exponential and independent input and output phase shifts and permutations.",
+      "credit": "Edgar Barriga, Camila Muñoz, Alejandro Muñoz, Santiago Rojas-Rojas, Pablo Solano, Carla Hermann-Avigliano and Aldo Delgado propose the first conjecture in §III.D. Their analytical constructions and numerical evidence cover specific low-dimensional cases.",
+      "motivation": "A sufficient edge-count criterion would identify prime-order coupling architectures that can perform an exact normalized discrete Fourier transform in one interaction stage.",
+      "statement": "Let $N$ be prime and let $G$ be a connected simple undirected graph on $N$ vertices. Suppose its number of edges satisfies\n$$\n\\binom{N-1}{2}\\le |E(G)|\\le \\binom{N}{2}.\n$$\n\nCan every such $G$ realize the normalized $N$-dimensional discrete Fourier transform in a single interaction stage? Equivalently, does every such $G$ admit a coupling matrix $C$, input and output permutations $\\tau,\\sigma$, and unit-modulus factors $b_k,a_j$ satisfying\n$$\na_j\\bigl(e^{-iC}\\bigr)_{\\sigma(j),\\tau(k)}b_k\n=\\frac{1}{\\sqrt{N}}\\exp\\!\\left(-\\frac{2\\pi i\\,jk}{N}\\right)\n\\qquad (0\\le j,k<N).\n$$",
+      "title": "Barriga et al.’s prime-dimension graph sufficiency conjecture for the discrete Fourier transform"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题量化所有满足条件的图，用实对称矩阵的精确非对角支撑、单次矩阵指数以及独立的输入输出相移和置换表达实现要求。",
+      "credit": "Edgar Barriga、Camila Muñoz、Alejandro Muñoz、Santiago Rojas-Rojas、Pablo Solano、Carla Hermann-Avigliano 与 Aldo Delgado 在 §III.D 提出第一条猜想，并报告若干低维解析构造及数值结果。三模完全图构造沿引文归于既有 tritter 工作。",
+      "motivation": "若边数充分性猜想成立，只需核对素数阶连通耦合图的边数，即可保证在单次相互作用中精确实现归一化离散傅里叶变换。",
+      "statement": "设 $N$ 为素数，$G$ 为有 $N$ 个顶点的连通无向简单图，且边数满足\n$$\n\\binom{N-1}{2}\\le |E(G)|\\le \\binom{N}{2}.\n$$\n\n每张这样的图能否用单次相互作用实现归一化的 $N$ 维离散傅里叶变换？也就是说，是否总能选取耦合矩阵 $C$、输入和输出置换 $\\tau,\\sigma$，以及单位模的输入和输出相位因子 $b_k,a_j$，使得\n$$\na_j\\bigl(e^{-iC}\\bigr)_{\\sigma(j),\\tau(k)}b_k\n=\\frac{1}{\\sqrt{N}}\\exp\\!\\left(-\\frac{2\\pi i\\,jk}{N}\\right)\n\\qquad (0\\le j,k<N).\n$$",
+      "title": "Barriga 等关于素数维离散傅里叶变换的连通图边数充分性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-171844-7612-BarrigaDFTPrimeGraphSufficiency",
+  "review_scope": {
+    "boundary_cases": "The least prime is two, where the connected graph is K₂ despite the zero lower bound. At n equal to three the connected graphs have two or three edges. The complete graph reaches the upper bound for every prime.",
+    "correspondence": {
+      "conclusion": "For each eligible graph there exist one matrix, two port permutations and two unit-modulus phase functions for which every adjusted evolution entry equals the normalized negative-exponent Fourier kernel.",
+      "correspondence": "Fin n labels the graph and supplies the two entry indices. The exact support equivalence and real symmetry specify the graph Hamiltonian. Complex matrix exponentiation and the phase and permutation data yield the entrywise equality.",
+      "definitions": "The vertices are graph modes and the edges are nonzero couplings. A real symmetric matrix carries these couplings and free real propagation constants. Its exponential describes the one-stage evolution.",
+      "hypotheses": "The dimension is prime and the graph is simple, undirected and connected. Its unordered edge count lies between the complete-graph counts for n−1 and n, including both endpoints.",
+      "reviewer": "site-review-xVY77-smJa-AGidDZ-zUnpCnotg_lckVizp1RWh_OAs",
+      "scope": "The fixed statement covers graph-based sufficiency in Eq. (40). The composite-dimension formulas, the lower-edge prime regular candidates, the structured polygonal question and the physical fabrication criteria have separate scopes.",
+      "source_statement": "Barriga et al., arXiv:2609.05644v1, §III.D, p. 11, first conjecture, Eq. (40) and Table I. Every prime-order connected coupling graph within the inclusive edge interval is conjectured to realize the DFT."
+    },
+    "dependencies": "The target imports Mathlib and uses its finite simple graph, edgeFinset cardinality, connectivity, natural binomial coefficient, complex norm and exponential, and scoped matrix operator norm. Eqs. (1)–(4), (33) and (40) give the source interpretation.",
+    "domains": "The dimension is a natural prime, vertices and matrix row and column indices lie in Fin n, matrix entries before complexification are real, and phase values and Fourier entries are complex.",
+    "nonvacuity": "At every prime n at least the complete graph satisfies the antecedents. The paper also reports exact analytical evolution with phase shifts for the two-mode complete graph.",
+    "preparer": "site-publication-a94fddaef56c0ce929151ccd9f620225c2bb4afa",
+    "reviewer": "site-review-xVY77-smJa-AGidDZ-zUnpCnotg_lckVizp1RWh_OAs",
+    "source_sha256": "a70696cf634166abe5be17bc5185d5f3daf17be4ab98e98ec81f75f752c832c3",
+    "target_digest": "0a9f289b8b27e1e06ddb86960cc0ee386a614cf144e7de85ce430265972c4abd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Edgar Barriga",
+      "Camila Muñoz",
+      "Alejandro Muñoz",
+      "Santiago Rojas-Rojas",
+      "Pablo Solano",
+      "Carla Hermann-Avigliano",
+      "Aldo Delgado"
+    ],
+    "locator": "arXiv:2609.05644v1, §III.D, printed and PDF p. 11, first conjecture, Eq. (40) and Table I.",
+    "path": "README.md",
+    "prior_credit": "Barriga et al. give the two-mode construction and reproduce the three-mode tritter in §II.A. They give the weighted complete five-mode construction in §II.B and report a three-mode path construction in §III.A, with balance equations derived in Appendix C. Their results for prime dimensions 5 and 7 in §III.B supply numerical evidence. The general prime-dimension statement is proposed as the first conjecture in §III.D.",
+    "revision": "a94fddaef56c0ce929151ccd9f620225c2bb4afa",
+    "sha256": "a70696cf634166abe5be17bc5185d5f3daf17be4ab98e98ec81f75f752c832c3"
+  },
+  "source_digest": "a70696cf634166abe5be17bc5185d5f3daf17be4ab98e98ec81f75f752c832c3",
+  "sources": {
+    "README.md": {
+      "sha256": "a70696cf634166abe5be17bc5185d5f3daf17be4ab98e98ec81f75f752c832c3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix.Norms.L2Operator\n\nnoncomputable def barrigaEdgeCount {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ := by\n  classical\n  exact G.edgeFinset.card\n\nnoncomputable def barrigaFourierEntry {n : ℕ} (j k : Fin n) : ℂ :=\n  Complex.exp (-(2 : ℂ) * (Real.pi : ℂ) * Complex.I *\n    (j.val : ℂ) * (k.val : ℂ) / (n : ℂ)) / (Real.sqrt (n : ℝ) : ℂ)\n\n/-- The interaction length is absorbed into the real coupling matrix. -/\nnoncomputable def barrigaCouplingEvolution {n : ℕ} (C : Matrix (Fin n) (Fin n) ℝ) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  NormedSpace.exp (Matrix.of fun j k => -Complex.I * (C j k : ℂ))\n\ndef barrigaRealizesDFT {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∃ (C : Matrix (Fin n) (Fin n) ℝ)\n    (outOrder inOrder : Equiv.Perm (Fin n)) (outPhase inPhase : Fin n → ℂ),\n    (∀ j k, C j k = C k j) ∧\n    (∀ j k, j ≠ k → (C j k ≠ 0 ↔ G.Adj j k)) ∧\n    (∀ j, ‖outPhase j‖ = 1) ∧\n    (∀ k, ‖inPhase k‖ = 1) ∧\n    (∀ j k, outPhase j * barrigaCouplingEvolution C (outOrder j) (inOrder k) *\n      inPhase k = barrigaFourierEntry j k)\n\n/-- Barriga et al., arXiv:2609.05644v1, §III.D, first conjecture, equation (40). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)), n.Prime → G.Connected →\n    Nat.choose (n - 1) 2 ≤ barrigaEdgeCount G →\n    barrigaEdgeCount G ≤ Nat.choose n 2 →\n    barrigaRealizesDFT G\n",
+    "state": "preparing",
+    "target_digest": "0a9f289b8b27e1e06ddb86960cc0ee386a614cf144e7de85ce430265972c4abd"
+  },
+  "target_id": "proposition"
+}
