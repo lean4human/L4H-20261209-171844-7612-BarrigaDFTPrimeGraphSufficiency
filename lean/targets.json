@@ -24,6 +24,30 @@
           "value": "若猜想成立，仅凭边数即可判定区间内的素数阶连通耦合图都能通过单次相互作用精确实现离散傅里叶变换。"
         }
       },
+      "review": {
+        "boundary_cases": "The least prime is two, where the connected graph is K₂ despite the zero lower bound. At n equal to three the connected graphs have two or three edges. The complete graph reaches the upper bound for every prime.",
+        "correspondence": {
+          "conclusion": "For each eligible graph there exist one matrix, two port permutations and two unit-modulus phase functions for which every adjusted evolution entry equals the normalized negative-exponent Fourier kernel.",
+          "correspondence": "Fin n labels the graph and supplies the two entry indices. The exact support equivalence and real symmetry specify the graph Hamiltonian. Complex matrix exponentiation and the phase and permutation data yield the entrywise equality.",
+          "definitions": "The vertices are graph modes and the edges are nonzero couplings. A real symmetric matrix carries these couplings and free real propagation constants. Its exponential describes the one-stage evolution.",
+          "hypotheses": "The dimension is prime and the graph is simple, undirected and connected. Its unordered edge count lies between the complete-graph counts for n−1 and n, including both endpoints.",
+          "reviewer": "site-review-xVY77-smJa-AGidDZ-zUnpCnotg_lckVizp1RWh_OAs",
+          "scope": "The fixed statement covers graph-based sufficiency in Eq. (40). The composite-dimension formulas, the lower-edge prime regular candidates, the structured polygonal question and the physical fabrication criteria have separate scopes.",
+          "source_statement": "Barriga et al., arXiv:2609.05644v1, §III.D, p. 11, first conjecture, Eq. (40) and Table I. Every prime-order connected coupling graph within the inclusive edge interval is conjectured to realize the DFT."
+        },
+        "dependencies": "The target imports Mathlib and uses its finite simple graph, edgeFinset cardinality, connectivity, natural binomial coefficient, complex norm and exponential, and scoped matrix operator norm. Eqs. (1)–(4), (33) and (40) give the source interpretation.",
+        "domains": "The dimension is a natural prime, vertices and matrix row and column indices lie in Fin n, matrix entries before complexification are real, and phase values and Fourier entries are complex.",
+        "evidence": {
+          "audit_sha256": "ed7d1562603e7de37731ba1adc6454bcdbf4c20bc436c9eb5248f21be08d175f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dcd6aaa7bb4bcbe36a5f4137559f1d0f401d12010b9138d9e2e67d1ce3a62aca"
+        },
+        "nonvacuity": "At every prime n at least the complete graph satisfies the antecedents. The paper also reports exact analytical evolution with phase shifts for the two-mode complete graph.",
+        "preparer": "site-publication-a94fddaef56c0ce929151ccd9f620225c2bb4afa",
+        "reviewer": "site-review-xVY77-smJa-AGidDZ-zUnpCnotg_lckVizp1RWh_OAs",
+        "source_sha256": "a70696cf634166abe5be17bc5185d5f3daf17be4ab98e98ec81f75f752c832c3",
+        "target_digest": "0a9f289b8b27e1e06ddb86960cc0ee386a614cf144e7de85ce430265972c4abd"
+      },
       "source": {
         "authors": [
           "Edgar Barriga",
@@ -40,7 +64,7 @@
         "revision": "a94fddaef56c0ce929151ccd9f620225c2bb4afa",
         "sha256": "a70696cf634166abe5be17bc5185d5f3daf17be4ab98e98ec81f75f752c832c3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0a9f289b8b27e1e06ddb86960cc0ee386a614cf144e7de85ce430265972c4abd"
     }
   }
