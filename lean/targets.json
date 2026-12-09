@@ -9,5 +9,39 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-171844-7612-BarrigaDFTPrimeGraphSufficiency",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $N$ be prime and let $G$ be a connected simple undirected graph on $N$ vertices. Suppose its number of edges satisfies\n$$\n\\binom{N-1}{2}\\le |E(G)|\\le \\binom{N}{2}.\n$$\n\nCan every such $G$ realize the normalized $N$-dimensional discrete Fourier transform in a single interaction stage? Equivalently, does every such $G$ admit a coupling matrix $C$, input and output permutations $\\tau,\\sigma$, and unit-modulus factors $b_k,a_j$ satisfying\n$$\na_j\\bigl(e^{-iC}\\bigr)_{\\sigma(j),\\tau(k)}b_k\n=\\frac{1}{\\sqrt{N}}\\exp\\!\\left(-\\frac{2\\pi i\\,jk}{N}\\right)\n\\qquad (0\\le j,k<N).\n$$",
+          "title": "Barriga et al.’s prime-dimension graph sufficiency conjecture for the discrete Fourier transform",
+          "value": "A proof would give a sufficient edge-count criterion for exact single-stage Fourier realization on all connected coupling graphs of prime order in the stated range."
+        },
+        "zh": {
+          "statement": "设 $N$ 为素数，$G$ 为有 $N$ 个顶点的连通无向简单图，且边数满足\n$$\n\\binom{N-1}{2}\\le |E(G)|\\le \\binom{N}{2}.\n$$\n\n每张这样的图能否用单次相互作用实现归一化的 $N$ 维离散傅里叶变换？也就是说，是否总能选取耦合矩阵 $C$、输入和输出置换 $\\tau,\\sigma$，以及单位模的输入和输出相位因子 $b_k,a_j$，使得\n$$\na_j\\bigl(e^{-iC}\\bigr)_{\\sigma(j),\\tau(k)}b_k\n=\\frac{1}{\\sqrt{N}}\\exp\\!\\left(-\\frac{2\\pi i\\,jk}{N}\\right)\n\\qquad (0\\le j,k<N).\n$$",
+          "title": "Barriga 等关于素数维离散傅里叶变换的连通图边数充分性猜想",
+          "value": "若猜想成立，仅凭边数即可判定区间内的素数阶连通耦合图都能通过单次相互作用精确实现离散傅里叶变换。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Edgar Barriga",
+          "Camila Muñoz",
+          "Alejandro Muñoz",
+          "Santiago Rojas-Rojas",
+          "Pablo Solano",
+          "Carla Hermann-Avigliano",
+          "Aldo Delgado"
+        ],
+        "locator": "arXiv:2609.05644v1, §III.D, printed and PDF p. 11, first conjecture, Eq. (40) and Table I.",
+        "path": "README.md",
+        "prior_credit": "Barriga et al. give the two-mode construction and reproduce the three-mode tritter in §II.A. They give the weighted complete five-mode construction in §II.B and report a three-mode path construction in §III.A, with balance equations derived in Appendix C. Their results for prime dimensions 5 and 7 in §III.B supply numerical evidence. The general prime-dimension statement is proposed as the first conjecture in §III.D.",
+        "revision": "a94fddaef56c0ce929151ccd9f620225c2bb4afa",
+        "sha256": "a70696cf634166abe5be17bc5185d5f3daf17be4ab98e98ec81f75f752c832c3"
+      },
+      "state": "preparing",
+      "target_digest": "0a9f289b8b27e1e06ddb86960cc0ee386a614cf144e7de85ce430265972c4abd"
+    }
+  }
 }
